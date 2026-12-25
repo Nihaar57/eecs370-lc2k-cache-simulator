@@ -4,7 +4,7 @@ An assembler, linker, and cache simulator implemented in C for EECS 370 (Compute
 
 ## Overview
 
-A cache simulator made for the [LC-2K](https://eecs370.github.io/project_1_spec/#2-lc-2k-instruction-set-architecture) instruction set architecture. It features a unified set-associative instruction-data cache with LRU replacement, write-back on eviction, and an allocate-on-write policy.
+A cache simulator made for the [LC-2K](https://eecs370.github.io/project_1_spec/lc2k_logo.png) instruction set architecture. It features a unified set-associative instruction-data cache with LRU replacement, write-back on eviction, and an allocate-on-write policy.
 
 ## Components
 
