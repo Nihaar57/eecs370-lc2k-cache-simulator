@@ -3,43 +3,34 @@
 
 # BE SURE to copy your assembler.c to the same directory as your simulator.c!
 
-# Compiler
 CXX = gcc
 
-# Compiler flags (including debug info)
 CXXFLAGS = -std=c99 -Wall -Werror -g3
 LINKFLAGS = -lm
-# -std=c99 restricts us to using C and not C++
-# -lm links with libm, which includes math.h (may be used in P4)
-# -Wall and -Werror catch extra warnings as errors to decrease the chance of undefined behaviors on CAEN
-# -g3 or -g includes debug info for gdb
 
-
-# Compile Simulator with your 1S Simulator and Cache. Change my_p1s_sim.o to inst_p1s_sim.linux_x86.o if using instructor object file
-simulator: cache.c my_p1s_sim.o
+# Compile Simulator with Cache
+simulator: cache.c simulator.c
 	$(CXX) $(CXXFLAGS) $^ $(LINKFLAGS) -o $@
-
-# Compile your 1S Simulator to link with Cache
-my_p1s_sim.o: my_p1s_sim.c
-	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 # Compile Assembler
 assembler: assembler.c
 	$(CXX) $(CXXFLAGS) $< -o $@
 
+# Compile Linker
+linker: linker.c
+	$(CXX) $(CXXFLAGS) $< -o $@
+
 # Compile any C program
 %.exe: %.c
-	$(CXX) $(CXXFLAGS) $< -o $@
+	$(CXX) $(CXXFLAGS) $< $(LINKFLAGS) -o $@
 
 # Assemble an LC2K file into Machine Code
 %.mc: %.as assembler
 	./assembler $< $@
 
-# Assemble an LC2K file into Machine Code
 %.mc: %.s assembler
 	./assembler $< $@
 
-# Assemble an LC2K file into Machine Code
 %.mc: %.lc2k assembler
 	./assembler $< $@
 
@@ -51,10 +42,9 @@ assembler: assembler.c
 %.diff: % %.correct
 	diff $^ > $@
 
-# Compare output to a *.mc.correct or *.out.correct file with full output
 %.sdiff: % %.correct
 	sdiff $^ > $@
 
 # Remove anything created by a makefile
 clean:
-	rm -f *.obj *.mc *.out *.exe *.diff *.sdiff assembler simulator simulator.o
+	rm -f *.obj *.mc *.out *.exe *.diff *.sdiff assembler linker simulator simulator.o my_p1s_sim.o
