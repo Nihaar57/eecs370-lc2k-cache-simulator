@@ -1,6 +1,0 @@
-# Ignore everything in the repo
-*
-
-# Re-include only what you want tracked
-!.gitignore
-!README.md
