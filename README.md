@@ -1,6 +1,6 @@
 # LC-2K Cache Simulator
 
-An assembler, linker, and cache simulator implemented in C for EECS 370 (Introduction to Computer Organization) at the University of Michigan.
+An assembler, linker, and cache simulator implemented in C for EECS 370 (Computer Organization) at the University of Michigan.
 
 ## Overview
 
